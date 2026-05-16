@@ -1,0 +1,35 @@
+# cc-switch config — copy to ~/.cc-switchrc and edit as needed.
+# Override the path via $CCSWITCH_CONFIG.
+
+# Profile to use when running `cc on` without arguments.
+default = dashscope
+
+[dashscope]
+# DashScope (Qwen/通义千问) endpoint
+token      = sk-sp-your-token-here
+base_url   = https://coding.dashscope.aliyuncs.com/apps/anthropic
+model      = qwen3.6-plus[1m]
+# Optional: override Claude Code's internal model aliases
+# opus     = qwen3.6-plus[1m]
+# sonnet   = qwen3.6-plus[1m]
+# haiku    = qwen3.6-plus[1m]
+
+[zenmux]
+# ZenMux proxy endpoint
+token      = sk-ss-v1-your-token-here
+base_url   = https://zenmux.ai/api/anthropic
+model      = anthropic/claude-sonnet-4.6[1m]
+# Optional: override Claude Code's internal model aliases
+opus       = anthropic/claude-opus-4.7[1m]
+sonnet     = anthropic/claude-sonnet-4.6[1m]
+haiku      = anthropic/claude-haiku-4.5-20251001
+
+[official]
+# Claude official API endpoint
+token      = sk-ant-your-token-here
+base_url   = https://api.anthropic.com
+model      = claude-sonnet-4-6-20250514
+# Optional: pin to specific model versions
+# opus     = claude-opus-4-7
+# sonnet   = claude-sonnet-4-6
+# haiku    = claude-haiku-4.5-20251001
