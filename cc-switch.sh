@@ -1,21 +1,21 @@
 # cc-switch - terminal profile switcher for Claude Code env vars on macOS and Linux.
-# Source this file from your shell rc, then use the `cc` command.
+# Source this file from your shell rc, then use the `cc-switch` command.
 #
 #   source /path/to/cc-switch.sh
-#   cc on            # apply default profile
-#   cc on work       # apply named profile
-#   cc off           # clear cc env vars in current shell
-#   cc status        # show current state
-#   cc list          # list profiles
-#   cc switch work   # make work the config default and apply it
-#   cc test          # quick claude API connectivity check
-#   cc help          # show help
+#   cc-switch on            # apply default profile
+#   cc-switch on work       # apply named profile
+#   cc-switch off           # clear cc env vars in current shell
+#   cc-switch status        # show current state
+#   cc-switch list          # list profiles
+#   cc-switch switch work   # make work the config default and apply it
+#   cc-switch test          # quick claude API connectivity check
+#   cc-switch help          # show help
 #
 # Config file: $HOME/.cc-switchrc (override with $CCSWITCH_CONFIG).
 
 CCSWITCH_CONFIG="${CCSWITCH_CONFIG:-$HOME/.cc-switchrc}"
 
-cc() {
+cc-switch() {
     local cmd="${1:-status}"
     [ "$#" -gt 0 ] && shift
     case "$cmd" in
@@ -27,7 +27,7 @@ cc() {
         test)           _ccswitch_test "$@" ;;
         help|-h|--help) _ccswitch_help ;;
         *)
-            printf 'cc: unknown command: %s\n' "$cmd" >&2
+            printf 'cc-switch: unknown command: %s\n' "$cmd" >&2
             _ccswitch_help >&2
             return 1
             ;;
@@ -36,7 +36,7 @@ cc() {
 
 _ccswitch_help() {
     cat <<EOF
-Usage: cc <command> [args]
+Usage: cc-switch <command> [args]
 
 Commands:
   on [profile]    Apply profile to current shell (default if omitted)
@@ -108,7 +108,7 @@ _ccswitch_load() {
     _ccswitch_cur_haiku_model=""
 
     if [ ! -f "$CCSWITCH_CONFIG" ]; then
-        printf 'cc: no config file at %s\n' "$CCSWITCH_CONFIG" >&2
+        printf 'cc-switch: no config file at %s\n' "$CCSWITCH_CONFIG" >&2
         return 1
     fi
 
@@ -116,7 +116,7 @@ _ccswitch_load() {
         want=$(_ccswitch_get_default)
     fi
     if [ -z "$want" ]; then
-        printf 'cc: no profile specified and no default set in %s\n' "$CCSWITCH_CONFIG" >&2
+        printf 'cc-switch: no profile specified and no default set in %s\n' "$CCSWITCH_CONFIG" >&2
         return 1
     fi
 
@@ -156,12 +156,12 @@ _ccswitch_load() {
     done < "$CCSWITCH_CONFIG"
 
     if [ "$found" -ne 1 ]; then
-        printf 'cc: profile not found: %s\n' "$want" >&2
+        printf 'cc-switch: profile not found: %s\n' "$want" >&2
         return 1
     fi
 
     if [ -z "$_ccswitch_cur_token" ]; then
-        printf 'cc: profile %s has no token\n' "$want" >&2
+        printf 'cc-switch: profile %s has no token\n' "$want" >&2
         return 1
     fi
 
@@ -261,7 +261,7 @@ _ccswitch_list() {
 
 _ccswitch_test() {
     if ! command -v curl >/dev/null 2>&1; then
-        printf 'cc test: curl not found\n' >&2
+        printf 'cc-switch test: curl not found\n' >&2
         return 1
     fi
 
@@ -276,7 +276,7 @@ _ccswitch_test() {
     fi
 
     if [ -z "$token" ]; then
-        printf 'cc test: no ANTHROPIC_AUTH_TOKEN set\n' >&2
+        printf 'cc-switch test: no ANTHROPIC_AUTH_TOKEN set\n' >&2
         return 1
     fi
 
@@ -325,15 +325,15 @@ _ccswitch_profile_exists() {
 _ccswitch_switch() {
     local name="${1:-}"
     if [ -z "$name" ]; then
-        printf 'usage: cc switch <profile>\n' >&2
+        printf 'usage: cc-switch switch <profile>\n' >&2
         return 1
     fi
     if [ ! -f "$CCSWITCH_CONFIG" ]; then
-        printf 'cc: no config file at %s\n' "$CCSWITCH_CONFIG" >&2
+        printf 'cc-switch: no config file at %s\n' "$CCSWITCH_CONFIG" >&2
         return 1
     fi
     if ! _ccswitch_profile_exists "$name"; then
-        printf 'cc: profile not found: %s\n' "$name" >&2
+        printf 'cc-switch: profile not found: %s\n' "$name" >&2
         return 1
     fi
 

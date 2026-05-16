@@ -95,7 +95,7 @@ if [ "$ACTION" = "uninstall" ]; then
         echo "$DEST_SCRIPT not present (skipping)"
     fi
     echo
-    echo "Done. Open a new shell to clear the 'cc' function from your current session."
+    echo "Done. Open a new shell to clear the 'cc-switch' function from your current session."
     echo "Note: $CONFIG_PATH was kept; delete it manually if you want it gone."
     exit 0
 fi
@@ -133,5 +133,5 @@ echo "Done. Either open a new shell, or run:"
 echo "    source \"$RC_FILE\""
 echo
 echo "Then:"
-echo "    cc list"
-echo "    cc on"
+echo "    cc-switch list"
+echo "    cc-switch on"
