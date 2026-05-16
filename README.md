@@ -16,7 +16,7 @@ Claude Code reads `ANTHROPIC_*` env vars from the shell environment. Previously,
 
 This copies `cc-switch.sh` to `~/.local/bin/cc-switch.sh`, drops a default config at `~/.cc-switchrc`, and appends a source block to your shell rc file (`~/.zshrc` or `~/.bashrc`, auto-detected from `$SHELL`).
 
-Open a new terminal — or `source` your rc file — and the `cc` command is available.
+Open a new terminal — or `source` your rc file — and the `cc-switch` command is available.
 
 Custom paths:
 
@@ -28,16 +28,16 @@ Custom paths:
 ## Usage
 
 ```
-cc on [profile]     Apply profile to current shell (default if omitted)
-cc off              Clear Claude Code env vars from current shell
-cc status           Show current env vars
-cc list             List configured profiles
-cc switch <name>    Make <name> the config default and apply to current shell
-cc test             Quick connectivity test against current endpoint
-cc help             Show help
+cc-switch on [profile]     Apply profile to current shell (default if omitted)
+cc-switch off              Clear Claude Code env vars from current shell
+cc-switch status           Show current env vars
+cc-switch list             List configured profiles
+cc-switch switch <name>    Make <name> the config default and apply to current shell
+cc-switch test             Quick connectivity test against current endpoint
+cc-switch help             Show help
 ```
 
-Each `cc on` exports three required variables plus three optional ones:
+Each `cc-switch on` exports three required variables plus three optional ones:
 
 | Env var | Required | Source |
 |---------|----------|--------|
@@ -48,7 +48,7 @@ Each `cc on` exports three required variables plus three optional ones:
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | no | `sonnet` |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | no | `haiku` |
 
-`cc off` unsets them all.
+`cc-switch off` unsets them all.
 
 ## Configuration
 
